@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; background: #f4f4f4; padding: 40px 20px; }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #E50914;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin-bottom: 36px;
+    letter-spacing: -0.5px;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* staggered entrance */
+  .card { animation: cardIn 0.5s ease both; }
+  .card:nth-child(1) { animation-delay: 0.15s; }
+  .card:nth-child(2) { animation-delay: 0.25s; }
+  .card:nth-child(3) { animation-delay: 0.35s; }
+  .card:nth-child(4) { animation-delay: 0.45s; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes emojiBounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    40%      { transform: translateY(-8px) scale(1.15); }
+    60%      { transform: translateY(-4px) scale(1.08); }
+  }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(229,9,20,0.4); }
+    70%  { box-shadow: 0 0 0 12px rgba(229,9,20,0); }
+    100% { box-shadow: 0 0 0 0 rgba(229,9,20,0); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 32px 20px 28px;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    border: 2px solid transparent;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  /* shimmer sweep on hover */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .card:hover::after {
+    opacity: 1;
+    animation: shimmer 0.7s ease;
+  }
+  /* red bottom bar */
+  .card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #E50914, #ff4444);
+    transform: scaleX(0);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: left;
+  }
+  .card:hover {
+    border-color: rgba(229,9,20,0.5);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(229,9,20,0.22);
+  }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card:hover .emoji {
+    animation: emojiBounce 0.6s ease;
+  }
+  .card:active { transform: translateY(-2px) scale(0.99); }
+
+  .emoji { font-size: 36px; margin-bottom: 16px; display: block; transition: filter 0.2s; }
+  .card:hover .emoji { filter: drop-shadow(0 4px 8px rgba(229,9,20,0.3)); }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: #999999;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+  }
+  .card:hover .card-desc { color: #bbb; }
+
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #E50914;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: gap 0.2s;
+  }
+  .card:hover .card-cta { gap: 8px; }
+
+  /* tooltip tag */
+  .tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(229,9,20,0.15);
+    color: #E50914;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 20px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.25s ease;
+  }
+  .card:hover .tag { opacity: 1; transform: scale(1); }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .section-title { font-size: 22px; }
+  }
+  @media (max-width: 400px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <p class="section-label">Explore</p>
+  <h2 class="section-title">What would you like to do today?</h2>
+  <div class="grid">
+    <a class="card" href="https://sites.google.com/netflix.com/ergindia/refresh-station" target="_blank">
+      <span class="tag">Relax</span>
+      <span class="emoji">🧘</span>
+      <div class="card-title">Refresh Station</div>
+      <div class="card-desc">Meditations, playlists & breathing exercises for your mind</div>
+      <div class="card-cta">Visit →</div>
+    </a>
+    <a class="card" href="https://sites.google.com/netflix.com/ergindia/resources" target="_blank">
+      <span class="tag">Explore</span>
+      <span class="emoji">📚</span>
+      <div class="card-title">Resources</div>
+      <div class="card-desc">Mental wellness tools, EAP, guides & peer support</div>
+      <div class="card-cta">Visit →</div>
+    </a>
+    <a class="card" href="https://sites.google.com/netflix.com/ergindia/pause-hacks" target="_blank">
+      <span class="tag">Try it</span>
+      <span class="emoji">⚡</span>
+      <div class="card-title">Pause Hacks</div>
+      <div class="card-desc">Quick resets shared by the Pause community</div>
+      <div class="card-cta">Visit →</div>
+    </a>
+    <a class="card" href="https://sites.google.com/netflix.com/ergindia/events" target="_blank">
+      <span class="tag">Photos</span>
+      <span class="emoji">🎉</span>
+      <div class="card-title">Events</div>
+      <div class="card-desc">Photos & highlights from our community gatherings</div>
+      <div class="card-cta">Visit →</div>
+    </a>
+  </div>
+</body>
+</html>

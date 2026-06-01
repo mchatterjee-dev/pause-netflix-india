@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; background: #f4f4f4; padding: 40px 20px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes tileReveal {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes trophyBounce {
+    0%,100% { transform: scale(1) rotate(0deg); }
+    25%      { transform: scale(1.2) rotate(-8deg); }
+    50%      { transform: scale(1.1) rotate(5deg); }
+    75%      { transform: scale(1.15) rotate(-3deg); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  @keyframes badgeSlide {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── Event Hero ───────────────────────────────────── */
+  .event-hero {
+    max-width: 960px;
+    margin: 0 auto 40px;
+    background: #1a1a1a;
+    border-radius: 14px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    animation: heroReveal 0.5s ease both;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+  }
+  .event-hero-text {
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .event-date {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #E50914;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: badgeSlide 0.5s 0.3s ease both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .event-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    animation: fadeUp 0.5s 0.4s ease both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .event-desc {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s 0.5s ease both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .winner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(229,9,20,0.1);
+    border: 1px solid rgba(229,9,20,0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    width: fit-content;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: default;
+    animation: fadeUp 0.5s 0.6s ease both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .winner-badge:hover {
+    background: rgba(229,9,20,0.18);
+    border-color: rgba(229,9,20,0.6);
+    transform: scale(1.03);
+    box-shadow: 0 4px 16px rgba(229,9,20,0.2);
+  }
+  .winner-badge:hover .trophy { animation: trophyBounce 0.6s ease; }
+  .trophy { font-size: 22px; }
+  .winner-info { font-size: 11px; color: #ccc; line-height: 1.5; }
+  .winner-info strong { color: #fff; font-size: 13px; display: block; }
+
+  .event-hero-img {
+    background: #2d2d2d;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .event-hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .event-hero:hover .event-hero-img img { transform: scale(1.03); }
+
+  .img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #555;
+  }
+  .img-placeholder .icon { font-size: 36px; }
+
+  /* ── Gallery ──────────────────────────────────────── */
+  .gallery-header {
+    max-width: 960px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    animation: fadeUp 0.4s 0.3s ease both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  .gallery-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: -0.3px;
+  }
+  .gallery-count {
+    font-size: 12px;
+    color: #999;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .gallery {
+    max-width: 960px;
+    margin: 0 auto;
+    columns: 3;
+    column-gap: 16px;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ddd;
+    position: relative;
+    cursor: pointer;
+    opacity: 0;
+    animation: tileReveal 0.5s ease forwards;
+  }
+  /* stagger gallery tiles */
+  .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+  .gallery-item:nth-child(2) { animation-delay: 0.18s; }
+  .gallery-item:nth-child(3) { animation-delay: 0.26s; }
+  .gallery-item:nth-child(4) { animation-delay: 0.34s; }
+  .gallery-item:nth-child(5) { animation-delay: 0.42s; }
+  .gallery-item:nth-child(6) { animation-delay: 0.50s; }
+  .gallery-item:nth-child(7) { animation-delay: 0.58s; }
+  .gallery-item:nth-child(8) { animation-delay: 0.66s; }
+  .gallery-item:nth-child(9) { animation-delay: 0.74s; }
+
+  .gallery-item:hover .overlay { opacity: 1; }
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item:active  img { transform: scale(0.98); }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(229,9,20,0.2), rgba(0,0,0,0.4));
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .overlay-icon { font-size: 28px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
+  .overlay-text {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* shimmer on placeholder tiles */
+  .ph {
+    background: linear-gradient(90deg, #e0e0e0 25%, #ebebeb 50%, #e0e0e0 75%);
+    background-size: 400px 100%;
+    animation: shimmer 1.8s ease infinite;
+  }
+  .ph-tall  { height: 220px; }
+  .ph-med   { height: 160px; }
+  .ph-short { height: 120px; }
+  .ph-wide  { height: 180px; }
+
+  .note {
+    max-width: 960px;
+    margin: 32px auto 0;
+    background: #fff;
+    border-left: 4px solid #E50914;
+    padding: 16px 20px;
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.6;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .note strong { color: #1a1a1a; }
+
+  @media (max-width: 700px) {
+    .event-hero { grid-template-columns: 1fr; }
+    .event-hero-img { min-height: 200px; }
+    .gallery { columns: 2; }
+    .event-title { font-size: 24px; }
+  }
+  @media (max-width: 420px) {
+    .gallery { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Featured Event -->
+  <div class="event-hero">
+    <div class="event-hero-text">
+      <div class="event-date">March 13, 2026</div>
+      <div class="event-title">Pause to Play</div>
+      <div class="event-desc">Designed to break format via structures and foster connection. Participants were sorted into four houses — competing in Box Cricket, Carrom, Chess, and more in a mini-tournament format with houses earning points toward the Winner Trophy.</div>
+      <div class="winner-badge">
+        <div class="trophy">🏆</div>
+        <div class="winner-info">
+          <strong>Team ColdJames</strong>
+          House Cup Champions · 50 pts
+        </div>
+      </div>
+    </div>
+    <div class="event-hero-img">
+      <!-- Replace src with your uploaded photo URL -->
+      <!-- <img src="YOUR_PHOTO_URL_HERE" alt="Pause to Play event"> -->
+      <div class="img-placeholder">
+        <span class="icon">📷</span>
+        <span>Upload a featured photo<br>from your Google Drive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <div class="gallery-header">
+    <div class="gallery-title">Event Gallery</div>
+    <div class="gallery-count">200+ photos</div>
+  </div>
+
+  <div class="gallery">
+    <div class="gallery-item">
+      <div class="ph ph-tall"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="ph ph-med"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="ph ph-short"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="ph ph-wide"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="ph ph-tall"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="ph ph-med"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="ph ph-short"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="ph ph-wide"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="ph ph-med"></div>
+      <div class="overlay"><span class="overlay-icon">🔍</span><span class="overlay-text">View</span></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>To add your photos:</strong> Upload DSC04379.JPG – DSC04895.JPG from the 100MSDCF folder to Google Drive → right-click each → Get link → paste the URL into each <code>&lt;img src=""&gt;</code> tag above. Replace the placeholder <code>&lt;div class="ph"&gt;</code> elements with <code>&lt;img src="YOUR_URL" alt=""&gt;</code>.
+  </div>
+
+</body>
+</html>

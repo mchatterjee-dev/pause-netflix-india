@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; background: #f4f4f4; padding: 40px 20px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes heartPop {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.6); }
+    60%  { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+  @keyframes floatHeart {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-36px) scale(0.5); opacity: 0; }
+  }
+  @keyframes badgePulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(229,9,20,0.4); }
+    50%      { box-shadow: 0 0 0 6px rgba(229,9,20,0); }
+  }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(0deg); }
+    20%     { transform: rotate(-5deg); }
+    40%     { transform: rotate(5deg); }
+    60%     { transform: rotate(-3deg); }
+    80%     { transform: rotate(3deg); }
+  }
+
+  .header {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 40px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: wrap;
+    gap: 20px;
+    animation: fadeUp 0.4s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  /* subtle animated gradient border */
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(229,9,20,0.08), transparent 50%);
+    pointer-events: none;
+  }
+  .header-text .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #E50914;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header-text h2 { font-size: 26px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  .header-text p  { font-size: 13px; color: #888; }
+  .submit-btn {
+    background: #E50914;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-block;
+    position: relative;
+  }
+  .submit-btn:hover {
+    background: #c4070f;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(229,9,20,0.4);
+    animation: wiggle 0.5s ease;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    transition: all 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: cardIn 0.5s ease forwards;
+  }
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.3s; }
+
+  .card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.12);
+  }
+  /* top glow on hover */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #E50914, #ff6b6b);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .card:hover::before { transform: scaleX(1); }
+
+  .date-badge {
+    display: inline-block;
+    background: #E50914;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+    width: fit-content;
+    animation: badgePulse 2s ease infinite;
+  }
+  .hack-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .card:hover .hack-name { color: #E50914; }
+
+  .hack-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 24px;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  /* interactive like button */
+  .like-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid #f0f0f0;
+    border-radius: 20px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    color: #999;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+  .like-btn:hover { border-color: #E50914; color: #E50914; transform: scale(1.05); }
+  .like-btn.liked  { background: rgba(229,9,20,0.08); border-color: #E50914; color: #E50914; }
+  .like-btn.liked .heart { animation: heartPop 0.4s ease; }
+  .heart { font-size: 13px; }
+  .like-count { font-weight: 700; }
+
+  .float-heart {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    pointer-events: none;
+    animation: floatHeart 0.8s ease forwards;
+  }
+
+  .share-btn {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.4;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .share-btn:hover { opacity: 1; gap: 7px; }
+
+  .placeholder {
+    border: 2px dashed #e0e0e0;
+    background: transparent;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 200px;
+    transition: all 0.3s ease;
+  }
+  .placeholder:hover {
+    border-color: #E50914;
+    box-shadow: none;
+    transform: translateY(-4px);
+    background: rgba(229,9,20,0.02);
+  }
+  .placeholder-icon { font-size: 32px; margin-bottom: 12px; transition: transform 0.3s; }
+  .placeholder:hover .placeholder-icon { transform: scale(1.2) rotate(15deg); }
+  .placeholder-text { font-size: 13px; color: #aaa; line-height: 1.6; }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    .header { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-text">
+      <div class="label">Community Wisdom</div>
+      <h2>Pause Hacks Library</h2>
+      <p>Quick mental resets shared by the Pause@Netflix community</p>
+    </div>
+    <a class="submit-btn" href="#" target="_blank">+ Share Your Hack</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="date-badge">Feb 18, 2026</div>
+      <div class="hack-name">Before-I-Reply Breath</div>
+      <div class="hack-desc">Before replying to any Slack message or email, take one slow, deep breath. It resets your nervous system and means your response comes from clarity, not reaction.</div>
+      <div class="card-footer">
+        <button class="like-btn" onclick="toggleLike(this, 24)">
+          <span class="heart">❤</span>
+          <span class="like-count">24</span>
+        </button>
+        <a class="share-btn" href="#">Share ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="date-badge">Coming Soon</div>
+      <div class="hack-name">Your Hack Here</div>
+      <div class="hack-desc">Have a pause hack that works for you? A quick ritual, a mindset shift, a 2-minute reset? Share it with the community — it might be exactly what someone else needs today.</div>
+      <div class="card-footer">
+        <button class="like-btn" onclick="toggleLike(this, 0)">
+          <span class="heart">❤</span>
+          <span class="like-count">—</span>
+        </button>
+        <a class="share-btn" href="#">Submit →</a>
+      </div>
+    </div>
+
+    <div class="card placeholder">
+      <div class="placeholder-icon">✨</div>
+      <div class="placeholder-text">More hacks coming as the community shares.<br><br>Be the first to add yours.</div>
+    </div>
+  </div>
+
+<script>
+  function toggleLike(btn, base) {
+    const wasLiked = btn.classList.contains('liked');
+    btn.classList.toggle('liked');
+    const countEl = btn.querySelector('.like-count');
+    if (countEl.textContent === '—') {
+      countEl.textContent = wasLiked ? '—' : '1';
+      return;
+    }
+    const current = parseInt(countEl.textContent) || 0;
+    countEl.textContent = wasLiked ? current - 1 : current + 1;
+    if (!wasLiked) {
+      const heart = document.createElement('span');
+      heart.className = 'float-heart';
+      heart.textContent = '❤';
+      btn.appendChild(heart);
+      setTimeout(() => heart.remove(), 800);
+    }
+  }
+</script>
+</body>
+</html>

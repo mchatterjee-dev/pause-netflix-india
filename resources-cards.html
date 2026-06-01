@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; background: #f4f4f4; padding: 40px 20px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes iconPop {
+    0%   { transform: scale(1) rotate(0deg); }
+    30%  { transform: scale(1.3) rotate(-8deg); }
+    60%  { transform: scale(1.15) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes ripple {
+    0%   { transform: scale(0); opacity: 0.6; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #E50914;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    animation: fadeUp 0.4s ease both;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    animation: fadeUp 0.4s 0.1s ease both;
+  }
+  .section-sub {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 40px;
+    animation: fadeUp 0.4s 0.2s ease both;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 32px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    transition: all 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+    border-top: 4px solid transparent;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: cardReveal 0.5s ease forwards;
+  }
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.18s; }
+  .card:nth-child(3) { animation-delay: 0.26s; }
+  .card:nth-child(4) { animation-delay: 0.34s; }
+  .card:nth-child(5) { animation-delay: 0.42s; }
+  .card:nth-child(6) { animation-delay: 0.50s; }
+
+  .card:hover {
+    transform: translateY(-7px) scale(1.01);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.13);
+    border-top-color: #E50914;
+  }
+  .card:active { transform: translateY(-3px) scale(0.99); }
+
+  /* subtle background gradient on hover */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(229,9,20,0.03) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .icon-wrap {
+    width: 52px;
+    height: 52px;
+    background: #fff0f0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+  /* ripple effect on icon wrap */
+  .icon-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: rgba(229,9,20,0.15);
+    opacity: 0;
+    transform: scale(0);
+  }
+  .card:hover .icon-wrap {
+    background: #ffe0e0;
+    transform: scale(1.1) rotate(-4deg);
+    box-shadow: 0 6px 20px rgba(229,9,20,0.15);
+  }
+  .card:hover .icon-wrap::after {
+    animation: ripple 0.5s ease;
+  }
+  .card:hover .icon-emoji {
+    animation: iconPop 0.5s ease;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .card:hover .card-title { color: #E50914; }
+
+  .card-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 24px;
+  }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #E50914;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: gap 0.2s;
+  }
+  .card:hover .card-link { gap: 8px; }
+  .card-link::after { content: '→'; }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <p class="section-label">Your Toolkit</p>
+  <h2 class="section-title">Mental Wellness Resources</h2>
+  <p class="section-sub">Everything you need to support your wellbeing — all in one place.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="icon-wrap"><span class="icon-emoji">🧠</span></div>
+      <div class="card-title">EAP Support</div>
+      <div class="card-desc">Confidential counselling sessions for all Netflix employees and their families. Free, private, and available anytime.</div>
+      <a class="card-link" href="#" target="_blank">Access EAP </a>
+    </div>
+    <div class="card">
+      <div class="icon-wrap"><span class="icon-emoji">💬</span></div>
+      <div class="card-title">Talk Space</div>
+      <div class="card-desc">On-demand therapy with licensed professionals. Text, audio, or video — whenever you need it.</div>
+      <a class="card-link" href="#" target="_blank">Start Session </a>
+    </div>
+    <div class="card">
+      <div class="icon-wrap"><span class="icon-emoji">🌿</span></div>
+      <div class="card-title">Headspace</div>
+      <div class="card-desc">Guided meditation, sleep tools, and mindfulness exercises. Netflix provides full access to all employees.</div>
+      <a class="card-link" href="#" target="_blank">Open Headspace </a>
+    </div>
+    <div class="card">
+      <div class="icon-wrap"><span class="icon-emoji">🎵</span></div>
+      <div class="card-title">Curated Playlists</div>
+      <div class="card-desc">Focus music, calm soundscapes, and energising beats curated by the Pause community for every mood.</div>
+      <a class="card-link" href="https://sites.google.com/netflix.com/ergindia/refresh-station" target="_blank">Listen Now </a>
+    </div>
+    <div class="card">
+      <div class="icon-wrap"><span class="icon-emoji">📋</span></div>
+      <div class="card-title">Self-Check Guides</div>
+      <div class="card-desc">Burnout indicators, stress self-assessments, and reflection prompts to help you understand where you are.</div>
+      <a class="card-link" href="#" target="_blank">Download Guide </a>
+    </div>
+    <div class="card">
+      <div class="icon-wrap"><span class="icon-emoji">🤝</span></div>
+      <div class="card-title">Peer Connect</div>
+      <div class="card-desc">Connect with a trained Pause buddy for an informal chat. Sometimes you just need someone who gets it.</div>
+      <a class="card-link" href="#" target="_blank">Find a Buddy </a>
+    </div>
+  </div>
+</body>
+</html>
